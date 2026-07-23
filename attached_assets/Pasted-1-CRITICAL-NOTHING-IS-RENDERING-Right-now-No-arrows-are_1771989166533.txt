@@ -1,0 +1,190 @@
+1️⃣ CRITICAL: NOTHING IS RENDERING
+
+Right now:
+
+• No arrows are spawning
+• No poses are appearing
+• Canvas may not be drawing each animation frame
+
+Fix required:
+
+Implement a continuous animation loop using requestAnimationFrame
+
+Confirm the canvas context is rendering shapes every frame
+
+Create an Arrow class with:
+
+x position (lane)
+
+y position
+
+direction
+
+eyeColor (red / green / binocular)
+
+spawnTime
+
+Spawn arrows in sync with beat timing
+
+Update arrow y-position every frame based on speed
+
+Arrows must be visible immediately when game starts.
+
+2️⃣ INSTRUCTIONS MUST CLEARLY SAY:
+
+Display at top of screen:
+
+"Wear red/green glasses:
+🔴 Red lens over RIGHT eye
+🟢 Green lens over LEFT eye"
+
+This is required text.
+
+3️⃣ MUSIC MUST SOUND LIKE ACTUAL MUSIC
+
+The metronome click is not acceptable.
+
+Replace with:
+
+Option A (Preferred):
+
+Procedurally generated drum loop:
+
+Kick on 1 and 3
+
+Snare on 2 and 4
+
+Hi-hat 8th notes
+
+Optional bass synth
+
+Add simple repeating chord pad
+
+Make it upbeat and kid-friendly
+
+OR
+
+Use royalty-free loop files and layer:
+
+Drum beat
+
+Bass line
+
+Melody hook
+
+Must feel energetic and fun, not clinical.
+
+Allow BPM control.
+
+4️⃣ ARROW DIFFICULTY LEVELS
+
+Add difficulty selector:
+
+Easy:
+
+One arrow per beat
+
+No simultaneous arrows
+
+Slower scroll speed
+
+Medium:
+
+Occasional double arrows (two lanes at once)
+
+Slightly faster scroll
+
+Hard:
+
+Frequent double arrows
+
+Occasional triple patterns
+
+Faster BPM
+
+Cross-body patterns
+
+Expert (optional):
+
+Syncopation
+
+Rapid alternation
+
+Eye alternation bias
+
+5️⃣ GLOW EFFECT AT TIMING ZONE
+
+When arrow reaches timing box:
+
+Arrow glows
+
+Lane border glows
+
+Subtle particle burst
+
+Quick scale pop animation
+
+Glow color must match arrow stimulus color:
+
+Red arrow → red glow
+
+Green arrow → green glow
+
+Binocular → yellow glow
+
+Glow must trigger when:
+abs(arrow.y - timingLineY) < hitWindow
+
+This glow helps clinician visually confirm beat timing.
+
+6️⃣ POSE MODE NOT DISPLAYING
+
+Fix pose mode rendering.
+
+Implement:
+
+StickFigure class
+
+Body parts as separate draw functions
+
+On each beat:
+
+Select new pose
+
+Assign random eye colors to limbs
+
+Render stick figure centered on screen
+
+Add subtle bounce animation to make it feel alive
+
+When pose change hits beat:
+
+Flash glow around figure
+
+Subtle screen pulse
+
+7️⃣ VISUAL REQUIREMENTS
+
+• Dark background (NOT white)
+• High contrast lanes
+• Arrows large and readable
+• 60 FPS smooth animation
+• No static screen
+
+8️⃣ ADD DEBUG PANEL
+
+Include small dev overlay showing:
+
+Current BPM
+
+Beat count
+
+Arrow count
+
+Frame rate
+
+9️⃣ IMPORTANT
+
+The current build is only playing audio.
+
+The rendering engine must be connected to the timing system so arrows spawn ON BEAT.

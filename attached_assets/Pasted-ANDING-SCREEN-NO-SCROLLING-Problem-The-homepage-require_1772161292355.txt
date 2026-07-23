@@ -1,0 +1,184 @@
+ANDING SCREEN – NO SCROLLING
+
+Problem:
+The homepage requires scrolling and feels sluggish.
+
+Fix:
+
+• Entire landing screen must fit within one viewport height.
+• No vertical scroll.
+• No horizontal scroll.
+• Use responsive layout (flex/grid).
+• Compress spacing if necessary.
+
+Everything must be visible at once:
+
+Title
+
+Glasses instruction
+
+Mode buttons
+
+Difficulty selector
+
+Song selector
+
+BPM slider (30–150, default 60)
+
+Session duration
+
+Fullscreen button
+
+No scrolling allowed.
+
+🔳 2️⃣ FULLSCREEN BUTTON FIX
+
+Problem:
+Fullscreen button is white on white and unclear.
+
+Fix:
+
+• High-contrast color (cyan or orange background)
+• Clear label: “Fullscreen”
+• Add expand icon
+• Medium size, clearly clickable
+
+Behavior:
+
+• Pressing button enters fullscreen
+• Pressing ESC exits fullscreen (global behavior)
+• ESC should work on homepage and during game
+• Remove large in-game exit button
+• Small subtle “Exit” text button in corner is fine
+
+ESC should also safely end session if pressed during gameplay.
+
+🧍 3️⃣ POSE FIGURE – LIMB OVERLAP FIX
+
+Current issue:
+Limbs overlap torso awkwardly and motions are unclear.
+
+Required changes:
+
+• Limbs should extend outward from torso
+• Avoid overlapping shapes when possible
+• Maintain clear separation between limbs and body
+• Slight spacing at shoulder/hip joints
+• No limb visually covering torso in confusing way
+
+Design rule:
+Clarity > anatomical realism.
+
+Each movement must read instantly.
+
+➡ 4️⃣ MOTION ARROWS – MAKE THEM CLEARER
+
+Each pose must include:
+
+• Curved or directional motion arrows
+• Arrows positioned slightly outside limb
+• Matching limb color (cyan/orange)
+• Clear direction of motion
+
+Do NOT place arrows on top of torso.
+Keep arrows readable and separate.
+
+Arrows must help the child understand:
+“Move THIS limb in THIS direction.”
+
+🎭 5️⃣ POSE DIFFICULTY – REINFORCE STRUCTURE
+
+Keep this structure:
+
+EASY:
+• Single arm OR single leg
+• No cross-body
+• Slow tempo
+• Big clear motion arrows
+
+MEDIUM:
+• Arm + leg combos
+• Some diagonal
+• Light cross-midline
+• Moderate tempo
+
+HARD:
+• Twists
+• Rotations
+• Jumps
+• Cross-midline
+• Faster transitions
+• Smaller timing window
+
+Movement clarity must remain high even at hard level.
+
+🎵 6️⃣ MUSIC – MAKE IT SOUND LIKE REAL SONGS
+
+Current issue:
+Songs still feel like arcade loops.
+
+We need more “song-like” structure.
+
+Each track must include:
+
+• Intro (4–8 bars)
+• Verse groove
+• Light build or variation
+• Hook/chorus section
+• Loopable structure
+
+Add:
+
+• Chord progression changes
+• Melody variation every 8–16 bars
+• Bass movement changes
+• Light dynamic shifts (not just repetition)
+
+Genre identity must be strong enough that:
+
+If someone listens without visuals,
+they could identify the genre.
+
+Examples:
+
+Diplopia Disco:
+Needs classic disco bass walking line + hi-hat swing + string stabs.
+
+Fusion Funk:
+Needs syncopated bass + rhythmic chord stabs + groove feel.
+
+Prism Pop:
+Needs strong catchy melody hook + major key pop chords.
+
+Right now music feels “game loop.”
+We want “short instrumental song.”
+
+Still maintain:
+
+• Clear beat
+• BPM adjustable
+• Tight sync
+
+🎨 7️⃣ OVERALL DESIGN GOAL
+
+We are polishing:
+
+Clarity
+
+Motion readability
+
+UX simplicity
+
+Musical authenticity
+
+The pose silhouette is close — now focus on:
+
+• Limb separation
+• Motion clarity
+• Clean arrow guidance
+
+The music is close — now focus on:
+
+• Song structure
+• Genre authenticity
+• Dynamic variation

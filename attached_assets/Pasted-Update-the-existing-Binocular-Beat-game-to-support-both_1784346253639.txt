@@ -1,0 +1,153 @@
+Update the existing Binocular Beat game to support both keyboard and USB dance-pad input.
+
+Do not rebuild the app from scratch.
+
+INPUT SUPPORT
+
+1. Continue supporting keyboard arrow keys:
+
+* ArrowLeft
+* ArrowRight
+* ArrowUp
+* ArrowDown
+
+2. Add browser Gamepad API support for USB dance pads that identify as controllers.
+
+3. Use automatic input detection:
+
+* If keyboard arrows are pressed, use keyboard mode.
+* If a gamepad or dance pad is connected and sends directional input, use gamepad mode.
+* Allow both input methods to remain active at the same time.
+* Do not require the clinician to choose an input type before playing.
+
+4. Add a small input-status indicator:
+
+* Keyboard detected
+* Dance pad detected
+* Waiting for input
+
+5. Add an optional dance-pad calibration screen:
+
+* Ask the user to step on Left, Right, Up, and Down.
+* Record which gamepad button or axis corresponds to each direction.
+* Save the mapping in localStorage.
+* Allow the clinician to recalibrate later.
+
+GAMEPAD INPUT HANDLING
+
+* Use navigator.getGamepads().
+* Poll connected gamepads with requestAnimationFrame.
+* Detect both:
+
+  * directional-pad buttons
+  * joystick or axis directions
+* Add a press threshold so holding a pad does not repeatedly trigger new steps.
+* Trigger one step event when a direction changes from unpressed to pressed.
+* Trigger a release event when the direction is released.
+* Release detection is required for hold notes.
+
+SCORING AND FEEDBACK
+
+Keep the game observation-based by default.
+
+Do not show:
+
+* score
+* combo
+* rankings
+* grades
+* harsh miss feedback
+
+Add an optional clinician setting called:
+
+“Track session accuracy”
+
+Default: OFF
+
+When OFF:
+
+* arrows still respond to keyboard or dance-pad presses
+* matched notes disappear or react visually
+* use gentle feedback only
+* do not display performance numbers
+
+When ON:
+Track the following privately for the clinician:
+
+* total presented notes
+* correct-direction responses
+* early responses
+* late responses
+* missed notes
+* hold notes started correctly
+* hold notes maintained until completion
+* percentage of blue-target responses
+* percentage of orange-target responses
+
+Do not show these statistics prominently during play.
+Display them only in a clinician summary after the session or in a collapsible clinician panel.
+
+TIMING WINDOWS
+
+Use forgiving timing windows appropriate for children stepping on a soft dance pad.
+
+Suggested default windows:
+
+* Good match: within 350 ms before or after the target time
+* Early or late but accepted: within 500 ms
+* Missed: outside 500 ms
+
+Make these timing windows configurable in clinician settings.
+
+Dance-pad mode should have a wider timing window than keyboard mode because stepping is slower than pressing a key.
+
+VISUAL RESPONSE
+
+When the correct direction is pressed:
+
+* make the receptor arrow glow
+* briefly brighten the hit bar
+* remove or fade the matching moving arrow
+* do not display points
+
+For an incorrect direction:
+
+* do not show a red X or punitive message
+* briefly show a neutral cue such as “Keep going”
+* do not interrupt the music
+
+HOLD NOTES
+
+For hold notes:
+
+* detect keydown or pad press at the start
+* continue monitoring whether the direction remains held
+* detect keyup or pad release
+* visually fill or illuminate the hold tail while the input remains held
+* do not fail the child immediately for releasing slightly early
+* use a forgiving release window
+
+SESSION SUMMARY
+
+If “Track session accuracy” is enabled, show a simple clinician-only summary after the session:
+
+* Notes presented
+* Correct responses
+* Missed responses
+* Early/late responses
+* Hold completion
+* Blue target response rate
+* Orange target response rate
+
+Label this information as observational support, not a diagnostic score.
+
+IMPORTANT
+
+The dance pad may identify either as:
+
+* a keyboard
+* a generic USB game controller
+
+The app should support both.
+
+Keep all current keyboard functionality working while adding Gamepad API support.

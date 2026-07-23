@@ -1,0 +1,152 @@
+We are correcting visual style and gameplay density.
+
+Do NOT redesign the app.
+Do NOT rewrite layout.
+Do NOT change track width.
+Only modify the items below.
+
+1. DANCER MUST MATCH REFERENCE STYLE EXACTLY
+
+Remove:
+
+All gradients
+
+All glow effects
+
+All white
+
+All transparency
+
+All shadowBlur
+
+The dancer must use ONLY TWO SOLID COLORS:
+
+ORANGE: #ff7a00
+CYAN: #00eaff
+
+No blending.
+No ombre.
+No lighting effects.
+
+The body should be constructed like this:
+
+Head: solid circle
+
+Torso: solid vertical oval
+
+Upper arm: thick rotated rectangle
+
+Forearm: thick rotated rectangle
+
+Thigh: thick rotated rectangle
+
+Calf: thick rotated rectangle
+
+Limbs should overlap slightly so it looks like a graphic cutout figure.
+
+Color rule:
+
+Randomly assign each limb either orange or cyan.
+
+Head and torso should be opposite color of majority of limbs.
+
+Colors must vary each pose slightly so it feels dynamic.
+
+2. FIX DANCE POSES (THEY MUST LOOK LIKE REAL MOVES)
+
+Replace current pose system entirely.
+
+EASY:
+
+Basic groove: knees slightly bent, arms relaxed outward
+
+One arm raised 45°, other relaxed
+
+MEDIUM:
+
+Disco point (one arm diagonal up, other bent inward)
+
+Side lean with both arms angled
+
+Shoulder pop stance
+
+HARD:
+
+Running man pose (one knee lifted, opposite arm forward)
+
+Cross-arm chest hit
+
+Sharp hip-hop stance (both arms angular, slight lean)
+
+Requirements:
+
+Feet stay within shoulder width unless intentionally lifting one knee.
+
+No splits.
+
+No extreme leg angles.
+
+No identical pose repeated every beat.
+
+Cycle poses in sequence, not random every frame.
+
+Keep small ±5° wiggle synced to beat.
+
+3. FIX ARROW COLORS
+
+Arrows must use ONLY:
+
+ORANGE: #ff7a00
+CYAN: #00eaff
+
+Remove:
+
+White arrows
+
+Any other colors
+
+Gradients
+
+Glow
+
+Each arrow spawn should randomly choose orange or cyan.
+Direction does NOT determine color.
+Color must feel evenly mixed.
+
+4. REDUCE DDR DENSITY SIGNIFICANTLY
+
+Current note density is too high.
+
+Adjust spawn probabilities:
+
+EASY:
+
+95% single note per beat
+
+5% simple 2-note combo
+
+No half-beats
+
+MEDIUM:
+
+85% single note per beat
+
+10% 2-note combo
+
+5% half-beat note
+
+HARD:
+
+75% single note per beat
+
+15% 2-note combo
+
+7% half-beat note
+
+3% short 3-note burst
+
+No constant off-beats.
+Hard should feel tighter, not chaotic.
+
+Do not modify anything else.
+Only correct these systems.

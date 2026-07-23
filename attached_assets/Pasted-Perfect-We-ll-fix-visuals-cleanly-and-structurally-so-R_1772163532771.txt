@@ -1,0 +1,290 @@
+Perfect. We’ll fix visuals **cleanly and structurally** so Replit can’t “accidentally regress” again.
+
+Below is a **drop-in visual system rewrite** you can paste in.
+This fixes:
+
+• random blue/orange arrows
+• glow on hit
+• proper limb angles (no crossing torso)
+• pose-specific motion lines
+• cleaner fullscreen handling
+• smaller fullscreen button
+• readable dropdown
+
+---
+
+# ✅ 1️⃣ RANDOMIZED NOTE COLORS (generate once)
+
+Put this in your note creation logic:
+
+```js
+function createNote(time, move) {
+  return {
+    time,
+    move,
+    color: Math.random() > 0.5 ? "blue" : "orange",
+    hit: false
+  };
+}
+```
+
+In your arrow render:
+
+```js
+function drawArrow(ctx, x, y, note) {
+  ctx.fillStyle = note.color === "blue" ? "#2ea8ff" : "#ff9a2e";
+  ctx.beginPath();
+  ctx.arc(x, y, 20, 0, Math.PI * 2);
+  ctx.fill();
+}
+```
+
+---
+
+# ✅ 2️⃣ HIT BAR GLOW FIX
+
+HTML:
+
+```html
+<div id="hitBar"></div>
+```
+
+CSS:
+
+```css
+#hitBar {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 10px;
+  background: white;
+  transition: box-shadow 0.15s ease;
+}
+
+#hitBar.glow {
+  box-shadow: 0 0 25px 8px rgba(255,255,255,0.9);
+}
+```
+
+JS:
+
+```js
+function triggerGlow() {
+  const bar = document.getElementById("hitBar");
+  bar.classList.add("glow");
+  setTimeout(() => bar.classList.remove("glow"), 120);
+}
+```
+
+Call `triggerGlow()` when note timing hits inside window.
+
+---
+
+# ✅ 3️⃣ ANGLE-BASED LIMB SYSTEM (NO CROSSING)
+
+Replace your limb logic with this.
+
+Helper:
+
+```js
+function getEndpoint(x, y, angleDeg, length) {
+  const rad = angleDeg * Math.PI / 180;
+  return {
+    x: x + Math.cos(rad) * length,
+    y: y + Math.sin(rad) * length
+  };
+}
+```
+
+Pose definitions:
+
+```js
+const poses = {
+  armsOut: {
+    leftArm: 180,
+    rightArm: 0,
+    leftLeg: 210,
+    rightLeg: -30,
+    motion: "straight"
+  },
+  discoPoint: {
+    leftArm: 45,
+    rightArm: -90,
+    leftLeg: 210,
+    rightLeg: -30,
+    motion: "arc"
+  },
+  bentArms: {
+    leftArm: 135,
+    rightArm: -45,
+    leftLeg: 210,
+    rightLeg: -30,
+    motion: "pulse"
+  }
+};
+```
+
+Render dancer:
+
+```js
+function drawDancer(ctx, poseName) {
+  const pose = poses[poseName];
+
+  const torsoX = 400;
+  const torsoY = 300;
+
+  // torso
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(torsoX, torsoY);
+  ctx.lineTo(torsoX, torsoY - 80);
+  ctx.stroke();
+
+  const shoulderY = torsoY - 80;
+  const hipY = torsoY;
+
+  // arms
+  drawLimb(ctx, torsoX, shoulderY, pose.leftArm, 70);
+  drawLimb(ctx, torsoX, shoulderY, pose.rightArm, 70);
+
+  // legs
+  drawLimb(ctx, torsoX, hipY, pose.leftLeg, 80);
+  drawLimb(ctx, torsoX, hipY, pose.rightLeg, 80);
+
+  drawMotion(ctx, torsoX, shoulderY, pose);
+}
+```
+
+Limb draw:
+
+```js
+function drawLimb(ctx, x, y, angle, length) {
+  const end = getEndpoint(x, y, angle, length);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(end.x, end.y);
+  ctx.stroke();
+}
+```
+
+Now limbs always project outward correctly.
+
+---
+
+# ✅ 4️⃣ POSE-SPECIFIC MOTION LINES
+
+```js
+function drawMotion(ctx, x, y, pose) {
+  ctx.strokeStyle = "rgba(255,255,255,0.4)";
+  ctx.lineWidth = 2;
+
+  if (pose.motion === "straight") {
+    ctx.beginPath();
+    ctx.moveTo(x - 60, y);
+    ctx.lineTo(x - 100, y);
+    ctx.stroke();
+  }
+
+  if (pose.motion === "arc") {
+    ctx.beginPath();
+    ctx.arc(x + 60, y - 20, 25, 0, Math.PI);
+    ctx.stroke();
+  }
+
+  if (pose.motion === "pulse") {
+    ctx.beginPath();
+    ctx.moveTo(x - 40, y - 40);
+    ctx.lineTo(x - 60, y - 60);
+    ctx.stroke();
+  }
+}
+```
+
+Each move now visually matches its motion.
+
+---
+
+# ✅ 5️⃣ CLEAN FULLSCREEN SYSTEM
+
+HTML (small button top right):
+
+```html
+<button id="fullscreenBtn">⛶</button>
+```
+
+CSS:
+
+```css
+#fullscreenBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 14px;
+  opacity: 0.6;
+  background: none;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+```
+
+JS:
+
+```js
+document.getElementById("fullscreenBtn").onclick = () => {
+  document.documentElement.requestFullscreen();
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.fullscreenElement) {
+    document.exitFullscreen();
+  }
+});
+```
+
+No giant exit button needed.
+
+---
+
+# ✅ 6️⃣ DROPDOWN CONTRAST FIX
+
+```css
+select {
+  background-color: #111;
+  color: white;
+  padding: 6px;
+  border: 1px solid #444;
+}
+
+option {
+  background-color: #111;
+  color: white;
+}
+```
+
+---
+
+# 🎯 What This Fixes Immediately
+
+✔ arrows random again
+✔ glow returns
+✔ limbs never cross torso
+✔ motion lines match pose
+✔ fullscreen feels intentional
+✔ dropdown readable
+
+---
+
+If you paste this in and it STILL looks weird, paste your current:
+
+* canvas size
+* render loop
+* pose call
+* CSS
+
+and I’ll align it exactly.
+
+We’re very close to this looking clean and intentional instead of glitchy.

@@ -1,0 +1,256 @@
+MUSIC – GIVE EACH SONG A DISTINCT GENRE IDENTITY
+
+Each track must still maintain clear BPM timing for therapy use.
+
+However, songs should now reflect their name stylistically.
+
+Keep strong beat clarity, but layer genre personality.
+
+Update songs as follows:
+
+Fusion Funk
+
+Funk bassline
+
+Wah guitar style synth
+
+Tight snare + groove swing
+
+Diplopia Disco
+
+Classic disco hi-hats
+
+4-on-the-floor kick
+
+Bright string pad
+
+Disco bassline
+
+Prism Pop
+
+90s pop chord progression
+
+Bright synth lead
+
+Punchy drums
+
+Stereo Spark
+
+Electro-pop feel
+
+Light arpeggiator
+
+Energetic chorus hook
+
+Beat the Blur
+
+Slightly slower groove
+
+Smooth bass
+
+Chill but rhythmic
+
+Binocular Bounce
+
+Playful bouncy bass
+
+Light cartoon energy
+
+Red Green Remix
+
+Slight EDM influence
+
+Clean drop moment
+
+Depth Perception Party
+
+Upbeat dance-pop
+
+Big chorus energy
+
+Saccade Shuffle
+
+Shuffle rhythm
+
+Slight swing timing
+
+Vision Vortex
+
+Faster techno-inspired rhythm
+
+Music must:
+• Loop seamlessly
+• Stay perfectly synced with visual beat
+• Adjust cleanly when BPM slider changes
+
+Beat must remain clear enough for stepping.
+
+🎨 2️⃣ HOME SCREEN + SETTINGS REFINEMENT
+
+Problems:
+• Buttons are hard to read
+• Dropdown contrast is poor
+• Settings hidden behind extra click is confusing
+
+Fix:
+
+• Increase button contrast (dark text on bright button or vice versa)
+• Remove low-contrast color combinations
+• Increase font weight and size
+• Make dropdowns clearly visible
+• Use high-contrast borders
+
+SETTINGS MUST NOW BE VISIBLE ON MAIN SCREEN
+
+Do NOT hide settings behind a separate menu.
+
+Landing screen should include:
+
+Mode:
+[ DDR ] [ POSE ]
+
+Difficulty:
+[ Easy / Medium / Hard ]
+
+Song:
+Dropdown list
+
+BPM:
+Slider (30–150, default 60)
+
+Session Duration:
+Dropdown (1–10 minutes)
+
+Fullscreen:
+Toggle
+
+Everything visible and clearly labeled.
+
+👓 3️⃣ GLASSES INSTRUCTION (ALWAYS VISIBLE)
+
+On landing screen clearly display:
+
+Wear red/green glasses:
+🔴 Red lens over RIGHT eye
+🟢 Green lens over LEFT eye
+
+Keep visible before session begins.
+
+🎮 4️⃣ DDR MODE – MAKE PATTERNS MORE LIKE ORIGINAL DDR
+
+Currently arrows only spawn exactly on beats.
+
+We need more authentic DDR-style patterns while still respecting BPM.
+
+Update pattern logic:
+
+EASY:
+• One arrow per beat
+• No off-beat notes
+• No simultaneous arrows
+
+MEDIUM:
+• Occasional double arrows
+• Some half-beat notes (between main beats)
+• Simple step sequences
+
+HARD:
+• Frequent double arrows
+• Off-beat steps
+• Syncopation
+• Occasional rapid patterns
+• Patterns similar to original DDR flow
+
+Important:
+Even off-beat steps must still align with timing subdivisions (½ beat or ¼ beat).
+
+Do NOT randomize sloppily.
+
+Pattern generation should follow musical subdivision logic.
+
+🧍 5️⃣ POSE MODE – MAJOR VISUAL CORRECTION
+
+CRITICAL:
+
+The figure must NOT look like a stickman.
+
+It must resemble the inspiration photo:
+
+• Rounded head
+• Filled body shape
+• Thick limbs
+• Person-like silhouette
+• Flat vector style
+• Smooth proportions
+
+It is acceptable to closely replicate the inspiration design.
+
+Include:
+• Curved motion arrows near limbs
+• Cyan/orange color distribution similar to inspiration file
+
+If needed, developer may request additional reference images.
+
+➡ 6️⃣ POSE MODE DIRECTION FIX
+
+Poses must move:
+
+LEFT → RIGHT
+
+Currently they move right → left.
+
+Reverse direction.
+
+They should travel toward a vertical BEAT ZONE line on the right side.
+
+Glow and pulse when reaching zone.
+
+🎭 7️⃣ POSE MODE DIFFICULTY STRUCTURE (FINALIZED)
+
+EASY:
+• Single arm OR single leg movements
+• Symmetrical poses
+• No twisting
+• Slower transitions
+
+MEDIUM:
+• Arm + leg combinations
+• Diagonal movements
+• Alternating limbs
+• Slight cross-body integration
+
+HARD:
+• Twists
+• Rotations
+• Cross-midline reaches
+• Jumps
+• Faster transitions
+• More dynamic poses
+
+Only ONE pose visible in lane at a time.
+Do NOT stack multiple columns.
+
+🎨 8️⃣ COLOR PATTERN MATCHING
+
+Color distribution on body parts must more closely match inspiration file.
+
+If reference shows:
+• One limb cyan
+• Opposite limb orange
+• Torso alternating
+
+Follow that pattern logic.
+
+Do NOT randomly assign colors.
+
+Color mapping should feel intentional and balanced.
+
+🧠 GOAL OF THESE CHANGES
+
+We are refining this into:
+
+“An arcade-quality rhythm game designed specifically for binocular vision therapy.”
+
+Not:
+
+“Prototype with music and shapes.”

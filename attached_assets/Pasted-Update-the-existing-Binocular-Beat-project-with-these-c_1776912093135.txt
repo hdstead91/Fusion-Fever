@@ -1,0 +1,72 @@
+Update the existing Binocular Beat project with these changes only. Do not rebuild from scratch.
+
+PATCH LIST
+
+1. Reduce difficulty across all levels.
+Replace the current progression with this gentler one:
+
+- Starter / Warm-Up:
+  one arrow every 2 to 3 beats, no doubles, no off-beats, very predictable, sometimes repeat the same direction several times
+
+- Easy:
+  one arrow every 2 beats, no doubles, no off-beats, simple predictable patterns
+
+- Easy+:
+  one arrow every beat, still predictable, minimal direction switching, no doubles, almost no off-beat notes
+
+- Medium:
+  mostly one arrow every beat, very occasional between-beat note, mostly singles, still calm and manageable
+
+- Hard:
+  still kid-friendly, mostly singles, occasional between-beat notes, rare doubles only if easy to perceive, should not feel like arcade DDR
+
+Important: when in doubt, make it easier. This is beginner antisuppression therapy.
+
+2. Add a new Practice Mode.
+- Keep the existing song mode, but add a separate Practice Mode that uses simple built-in beat loops instead of full songs.
+- Add a BPM slider for Practice Mode.
+- BPM range: 60 to 100
+- Default BPM: around 68 to 72
+- Practice Mode should become the main therapy mode because it gives more clinician control.
+
+3. Keep song mode as fixed-BPM Dance Mode.
+- Songs should keep their set BPM.
+- Do not stretch or speed-shift the songs.
+- Use the same songs across multiple difficulty levels.
+- Difficulty should come from chart generation only, not different songs per level.
+
+4. Add a timing cue at the receptor bar.
+When a note reaches the hit bar:
+- make the arrow glow
+- slightly scale it up briefly
+- pulse or brighten the receptor bar briefly
+- keep the pulse short, around 120 to 180 ms
+- no harsh miss effects
+
+This cue is meant to help kids know when to press.
+
+5. Keep the app observation-based.
+- Do not add score, combo, grades, streaks, ranking, or punitive feedback.
+- Gentle text feedback only is okay, like:
+  Ready
+  Session started
+  Nice timing
+  Keep going
+
+6. Support BPM + offset metadata for songs.
+For song mode, each track should support:
+- title
+- artist
+- bpm
+- offsetMs
+- file path
+
+Use bpm to generate note timing and offsetMs to nudge alignment with the audible beat.
+
+7. Implementation priority:
+- first update the difficulty generator
+- then add Practice Mode with BPM slider
+- then add the glow/pulse timing cue
+- then clean up song metadata to support bpm + offset
+
+Modify the existing codebase rather than rewriting it.

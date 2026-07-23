@@ -1,0 +1,163 @@
+FUSION FEVER – VISUAL + MUSIC POLISH UPDATE
+
+The game is improving. Now we are refining three key areas:
+
+Pose figure must become a true person silhouette
+
+Music must strongly reflect genre identity
+
+Landing screen needs personality + fullscreen clarity
+
+🧍 1️⃣ POSE FIGURE MUST BE A PERSON SILHOUETTE (NOT STICK)
+
+Current issue:
+Figure still looks like a stickman with thin limbs.
+
+Required change:
+
+The figure must resemble a restroom sign icon:
+
+• Solid filled shapes
+• Thick arms and legs
+• Rounded but blocky silhouette
+• No thin line strokes
+• No visible joints
+• No skeletal appearance
+
+Design approach:
+
+Head: solid filled circle
+
+Torso: rounded rectangle or trapezoid
+
+Arms: thick rounded rectangles
+
+Legs: thick tapered rectangles
+
+All pieces filled shapes (no stroke-only outlines)
+
+Body parts should overlap cleanly at joints so it feels like one continuous form.
+
+Do NOT draw limbs as lines.
+
+It should feel like a clean vector human icon.
+
+🎨 2️⃣ MATCH COLOR STYLE FROM REFERENCE
+
+Color assignment should:
+
+• Follow inspiration image pattern
+• Look intentional and balanced
+• Avoid random limb coloring
+
+Use:
+
+Cyan: #40E0D0
+Orange: #F7941D
+
+Flat fills only.
+
+Glow = brighter version of same hue.
+
+🎵 3️⃣ MUSIC NEEDS STRONGER GENRE IDENTITY
+
+Right now songs are rhythm loops with small variation.
+
+We need stronger musical personality per genre.
+
+Implement for each track:
+
+Diplopia Disco
+
+• 4-on-the-floor kick
+• Open hi-hat on off-beats
+• Disco bassline (octave bounce)
+• Bright string or brass stabs
+• Slight reverb for retro feel
+
+Fusion Funk
+
+• Syncopated bass
+• Clav-style rhythm
+• Snappy snare
+• Light swing feel
+• Wah-style synth accent
+
+Prism Pop (90s pop)
+
+• Major key chord progression
+• Bright layered synth
+• Big snare on 2 and 4
+• Simple catchy melody hook
+
+Vision Vortex (techno)
+
+• Repeating driving bass
+• Clean kick
+• Minimal melodic variation
+• Subtle build energy
+
+Saccade Shuffle
+
+• Swing timing
+• Slight shuffle hi-hat
+• Groove-based bassline
+
+Important:
+Songs must have:
+
+• Melody line
+• Harmony/chords
+• Bass movement
+• Distinct drum character
+
+Right now they sound like enhanced metronomes.
+We need personality, not just rhythm layers.
+
+Still maintain:
+
+• Clear beat
+• Adjustable BPM
+• Perfect sync with visuals
+
+🎨 4️⃣ LANDING SCREEN – ADD BACK PERSONALITY
+
+It doesn’t need to be black.
+
+Add:
+
+• Gradient background (deep blue → purple)
+• Soft floating arrow animations
+• Light glow accents
+• Slight animated pulse synced to idle music
+
+Keep it fun but not chaotic.
+
+🔲 5️⃣ FULLSCREEN BUTTON FIX
+
+Problem:
+Fullscreen button is hard to see or unclear.
+
+Fix:
+
+• Make it large
+• Add icon (expand arrows symbol)
+• Add label text: “Fullscreen”
+• High contrast button color
+• Place clearly near session controls
+
+Must be obvious and readable.
+
+🎯 OVERALL DESIGN GOAL
+
+We are moving from:
+
+“Functional prototype”
+
+To:
+
+“Polished therapy game with arcade personality.”
+
+The pose figure change is the most important visual fix right now.
+
+It must feel like a human icon, not a stick drawing.

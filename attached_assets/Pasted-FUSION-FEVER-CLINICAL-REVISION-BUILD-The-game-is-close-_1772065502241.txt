@@ -1,0 +1,234 @@
+FUSION FEVER – CLINICAL REVISION BUILD
+
+The game is close. We are now refining for clinical usability and clean structure.
+
+Implement the following exactly:
+
+1️⃣ BPM SYSTEM (CRITICAL CHANGE)
+
+Replace current BPM system.
+
+• Slider range: 30–150 BPM
+• Default BPM: 60
+• BPM must dynamically update:
+
+Arrow spawn timing
+
+Pose timing
+
+Music tempo
+
+Glow timing window
+
+Music and visuals must stay perfectly synced at all speeds.
+
+This is a pediatric binocular vision therapy tool — we must start slow.
+
+2️⃣ COLOR SYSTEM (FINALIZED)
+
+All arrows and dance figure graphics must use:
+
+Cyan:
+#40E0D0
+
+Orange:
+#F7941D
+
+Flat solid fills only.
+No gradients.
+No altered glow colors.
+
+Glow effects should be brighter versions of the SAME color, not different hues.
+
+3️⃣ GLASSES INSTRUCTION (DO NOT CHANGE)
+
+Before each session, clearly display:
+
+Wear red/green glasses:
+🔴 Red lens over RIGHT eye
+🟢 Green lens over LEFT eye
+
+This instruction remains even though visuals are cyan/orange.
+
+4️⃣ LANDING SCREEN STRUCTURE
+
+Landing screen should be colorful, animated, and engaging.
+
+Large centered title:
+
+FUSION FEVER
+Anti-Suppression Dance Game
+
+Two large buttons only:
+
+[ DDR MODE ]
+[ POSE MODE ]
+
+Settings should NOT include mode selection.
+
+Floating animated arrows in background for visual energy.
+
+5️⃣ SETTINGS PANEL (SIMPLIFIED)
+
+Settings must include ONLY:
+
+• Difficulty (Easy / Medium / Hard)
+• Song selection (10 tracks)
+• BPM slider (30–150)
+• Session duration (1–10 minutes)
+• Fullscreen toggle
+
+Remove unnecessary debug or extra options.
+
+6️⃣ SESSION START FLOW
+
+When starting a session:
+
+Display animated countdown:
+
+3
+2
+1
+GO
+
+Countdown must sync with music intro.
+
+Add:
+• ESC key exits session early
+• Visible “End Session” button
+
+7️⃣ DDR MODE (ARROWS)
+
+Must include:
+
+• 4 vertical lanes
+• Arrows scrolling bottom → top
+• Visible horizontal STEP ZONE box near top
+• Glow when arrow enters timing window
+• Pulse animation on beat
+
+Difficulty structure:
+
+EASY:
+• One arrow per beat
+• Slow scroll
+• Simple directions
+
+MEDIUM:
+• Occasional double arrows
+• Slightly faster
+
+HARD:
+• Frequent double arrows
+• Faster scroll
+• Some syncopation
+
+No scoring system required.
+
+8️⃣ POSE MODE – MAJOR UPDATE
+
+Pose mode must scroll horizontally (left → right).
+
+Structure:
+
+• Single horizontal lane
+• One pose at a time moving toward a vertical BEAT ZONE line
+• When pose reaches beat zone:
+- Glow outline
+- Slight scale pop
+- Motion arrows highlight
+
+9️⃣ POSE DIFFICULTY STRUCTURE
+
+Pose difficulty is based on movement complexity, NOT multiple poses at once.
+
+EASY:
+• Single limb movements
+• Arms only OR legs only
+• Symmetrical poses
+• Slow transitions
+
+Examples:
+
+Both arms up
+
+Step right
+
+Step left
+
+Simple squat
+
+MEDIUM:
+• Arms + legs together
+• Alternating limbs
+• Some cross-body movement
+• Slightly faster transitions
+
+Examples:
+
+Right arm up + left leg step
+
+Diagonal reach
+
+Alternating arm swings
+
+HARD:
+• Cross-midline patterns
+• Twists
+• Rotational movements
+• Rapid transitions
+• Flair poses
+
+Examples:
+
+Twist + opposite arm reach
+
+Step + torso rotation
+
+Alternating cross-body swings
+
+Do NOT show multiple pose columns.
+Keep one clean horizontal stream.
+
+10️⃣ STICK FIGURE DESIGN REQUIREMENT
+
+The dance figure must visually match the provided reference:
+
+• Rounded head
+• Thick rounded limbs
+• Flat vector shapes
+• Same proportions
+• Include curved motion arrows beside limbs
+• Cyan/orange color coding
+
+It is acceptable to closely replicate the reference design.
+
+Do NOT use generic stick figure.
+
+11️⃣ RENDERING REQUIREMENTS
+
+Ensure:
+
+• requestAnimationFrame loop running
+• Canvas cleared every frame
+• Objects actively updated and drawn
+• No blank screen states
+• 60 FPS smooth animation
+
+12️⃣ DEFAULT CLINICAL START VALUES
+
+When game loads:
+
+Mode: DDR
+Difficulty: Easy
+BPM: 60
+Session: 3 minutes
+
+Safe, slow onboarding.
+
+This game should feel like:
+
+“Arcade rhythm game designed by a pediatric vision therapist.”
+
+Not:
+“Prototype with music.”

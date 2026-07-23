@@ -1,0 +1,100 @@
+I want this track to generate arrows that feel synced to the music.
+
+Please do not rely only on random note generation from BPM.
+Instead, build the chart in two layers:
+
+1. Base rhythm layer
+- Use the song BPM and offset to place notes on the beat.
+- Compute beatDuration = 60 / bpm.
+- Use this to generate a base note grid:
+  - quarter notes = every beat
+  - eighth notes = every 0.5 beat
+  - half notes = every 2 beats
+- Difficulty decides how dense the chart is:
+  - Starter: every 2 beats
+  - Easy: every 2 beats or every beat, depending on section
+  - Easy+: every beat
+  - Medium: mostly every beat with some half-beat notes
+  - Hard: more half-beat notes and rare doubles
+
+2. Song structure layer
+- Add a simple timeline system for musical sections:
+  - intro
+  - verse
+  - pre-drop / build
+  - drop / chorus
+  - breakdown
+  - outro
+- Let each section have its own chart density and pattern rules.
+
+For example:
+- intro = sparse notes
+- verse = steady simple notes
+- build = slightly more frequent notes
+- drop = denser and more exciting notes
+- breakdown = sparse again
+
+Please support a per-song metadata object like this:
+
+{
+  id: "time-with-you",
+  title: "Time With You",
+  bpm: 90,
+  offsetMs: 0,
+  file: "/music/time-with-you.mp3",
+  sections: [
+    { start: 0.0, end: 12.0, type: "intro" },
+    { start: 12.0, end: 28.0, type: "verse" },
+    { start: 28.0, end: 36.0, type: "build" },
+    { start: 36.0, end: 52.0, type: "drop" },
+    { start: 52.0, end: 68.0, type: "verse" },
+    { start: 68.0, end: 76.0, type: "build" },
+    { start: 76.0, end: 92.0, type: "drop" },
+    { start: 92.0, end: 100.0, type: "outro" }
+  ]
+}
+
+Then generate the note chart differently by section:
+- intro: very sparse
+- verse: simple steady singles
+- build: increase note frequency slightly
+- drop: most energetic section, but still kid-friendly in normal mode
+- outro: taper back down
+
+Please also support manual emphasis markers for important musical moments such as:
+- drop start
+- strong downbeat
+- vocal hit
+- transition
+- beat accent
+
+Example:
+markers: [
+  { time: 36.0, type: "dropStart" },
+  { time: 40.0, type: "accent" },
+  { time: 76.0, type: "dropStart" }
+]
+
+At these markers:
+- make the arrow pattern feel special
+- allow a stronger visual pulse at the receptor bar
+- optionally place a more obvious arrow cue or simple double only in advanced modes
+
+Important:
+- In therapy modes, keep the chart simple even during drops.
+- Do not make the drop sections too dense for Starter, Easy, or Easy+.
+- For beginner antisuppression, musical feel matters more than difficulty.
+
+Implementation details:
+- Keep BPM sync plus offsetMs.
+- Add section-aware chart generation.
+- Add optional manual section and marker editing in code so I can tune each song by hand.
+- Do not depend on fully automatic beat detection alone.
+
+If possible, create a simple chart editor helper where I can:
+- load a song
+- enter bpm
+- enter offset
+- label section start/end times
+- place drop markers
+- preview generated notes

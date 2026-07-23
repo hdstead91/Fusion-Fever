@@ -1,0 +1,94 @@
+Open the file where the dancer is drawn (likely inside a canvas draw function such as drawDancer or renderDancer).
+
+Do NOT modify arrow logic.
+Do NOT modify beat logic.
+Do NOT modify track layout.
+
+Replace the stick-figure drawing code with a solid silhouette dancer built using filled shapes (ellipse, circle, rectangles, polygons).
+
+Requirements:
+
+The dancer must be a solid filled silhouette (NO thin line limbs).
+
+No white anywhere.
+
+No constant glow effect.
+
+Use a diagonal linear gradient fill that blends:
+
+Orange: #ff7a00
+
+Cyan: #00eaff
+
+The gradient should go from top-left to bottom-right across the body.
+
+The dancer only glows briefly (soft outer glow) when a PERFECT hit event occurs.
+
+Implement 3 difficulty-based pose sets:
+
+EASY poses (simple classic moves):
+
+Arms out to sides (basic groove stance)
+
+One arm up, one arm down
+
+Slight knee bend bounce
+
+MEDIUM poses:
+
+Disco point (one arm diagonally up, opposite leg bent)
+
+Side lean with arm swing
+
+Light twist torso rotation
+
+HARD poses:
+
+Running man pose
+
+Cross-arm chest hit
+
+One-leg lifted knee drive
+
+Sharp angled arms (hip-hop style)
+
+Poses should:
+
+Look natural and balanced
+
+Keep feet grounded unless intentionally lifting one
+
+Never do full splits
+
+Never distort body proportions
+
+Body construction guidelines:
+
+Head: filled circle
+
+Torso: filled vertical ellipse
+
+Arms: thick rotated rectangles
+
+Legs: thick rotated rectangles
+
+No thin lines
+
+Animate between poses smoothly using small rotation offsets synced to beat.
+
+Do not change any other game logic.
+Only update dancer drawing and pose system.
+
+That keeps this contained.
+
+When you run it:
+
+If he still looks like a stick → that means Replit didn’t actually replace the draw function, just added another one.
+
+If he looks chunky but wrong color → gradient wasn’t applied to fillStyle correctly.
+
+If he glows constantly → they tied glow to render loop instead of perfect-hit flag.
+
+If anything weird happens, don’t panic. Just tell me exactly what changed and we’ll correct it without rewriting everything again.
+
+We’re stabilizing now.

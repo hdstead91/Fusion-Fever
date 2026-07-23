@@ -1,0 +1,191 @@
+We are stabilizing the game.
+
+Do NOT rewrite the entire app.
+Do NOT modify arrow track layout.
+Do NOT change BPM slider logic.
+Do NOT remove existing systems.
+Only modify the specific items below.
+
+1. FIX DANCER COLORS + REMOVE CONSTANT GLOW
+
+Modify the dancer drawing code:
+
+Remove all glow effects from the main render loop.
+
+Glow should ONLY activate for 150ms when a PERFECT hit occurs.
+
+Remove heavy ombre.
+
+Replace gradient with:
+
+Base fill color: #ff7a00 (orange)
+
+Add sharp cyan accent shapes (#00eaff) on:
+
+One forearm
+
+Opposite lower leg
+
+Small chest stripe
+
+No blending.
+No transparency.
+No white.
+
+The dancer should look like a bold graphic silhouette, not neon vapor.
+
+2. SIMPLIFY POSES SO THEY LOOK REAL
+
+Keep limb wiggle animation (small ±5° rotation synced to beat).
+
+Replace pose sets with stable positions:
+
+EASY:
+
+Neutral bounce (both arms slightly bent)
+
+One arm up 45°, other relaxed
+
+MEDIUM:
+
+Disco point (clean diagonal arm, opposite knee bent slightly)
+
+Side lean with both arms angled outward
+
+HARD:
+
+Running man stance (one knee lifted, opposite arm forward)
+
+Cross-body hit (both arms angled sharply)
+
+Important:
+
+No splits.
+
+No extreme leg spread.
+
+Keep feet within shoulder width unless lifting one leg.
+
+Use thick rectangles for limbs.
+
+3. DIAL DDR DIFFICULTY WAY BACK
+
+Current density is too high.
+
+Adjust spawn logic:
+
+EASY:
+
+90%: 1 note per beat
+
+10%: simple 2-note combo
+
+No off-beats
+
+MEDIUM:
+
+75%: 1 note per beat
+
+20%: 2-note combo
+
+5%: half-beat note
+
+HARD:
+
+65%: 1 note per beat
+
+20%: 2-note combo
+
+10%: half-beat note
+
+5%: short 3-note burst
+
+No constant half-beats.
+Hard should feel skilled, not spammy.
+
+4. FIX ARROW COLORS
+
+Use:
+
+Left: #00eaff (cyan)
+
+Right: #ff7a00 (orange)
+
+Up: #ffffff
+
+Down: #222222
+
+No gradients.
+No glow.
+Solid fill.
+
+5. ADD COUNTDOWN WITH BEEP
+
+Before gameplay starts:
+
+Show centered large 3 → 2 → 1
+
+Play short beep each number
+
+After 1, start music + arrow spawn
+
+Use simple oscillator beep.
+Do not import heavy sound libraries.
+
+6. SPACE TO PAUSE
+
+Add:
+
+Spacebar toggles paused state
+
+When paused:
+
+Stop arrow movement
+
+Stop dancer animation
+
+Dim screen slightly
+
+Show “PAUSED” centered
+
+Escape still exits round.
+
+7. REMEMBER SETTINGS
+
+Store these in localStorage:
+
+Difficulty
+
+BPM
+
+Mode
+
+When returning to homepage or finishing round:
+
+Restore previous selections
+
+Do NOT reset to defaults
+
+8. MAKE HOMEPAGE MORE FUN (LIGHTWEIGHT)
+
+Add:
+
+Subtle animated background pulse synced to BPM
+
+Small idle dancer preview in corner
+
+Floating arrow icons drifting slowly
+
+Do NOT:
+
+Add scrolling
+
+Add heavy particle systems
+
+Add performance-heavy effects
+
+Keep it smooth and fast.
+
+Make only these changes.
+Do not refactor unrelated systems.
+Do not rewrite layout.

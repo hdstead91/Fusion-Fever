@@ -1,0 +1,236 @@
+PROJECT TITLE
+
+Fusion Fever: Anti-Suppression Rhythm Trainer
+
+PROJECT PURPOSE
+
+Build a browser-based binocular vision therapy rhythm game designed for use with red/green glasses.
+
+The game must:
+
+• Train anti-suppression
+• Reinforce laterality
+• Encourage smooth pursuits and timing
+• Allow clinician observational scoring
+• Support eye-specific stimulus presentation
+
+This is NOT just a dance game — it must support color cancellation therapy.
+
+TECH STACK
+
+• HTML
+• CSS
+• JavaScript
+• Canvas API for rendering
+• Web Audio API for beat timing
+
+Do NOT use heavy game engines. Keep it lightweight and modular.
+
+CORE GAME MODES
+MODE 1 — Rhythm Arrows (Primary Mode)
+Visual Layout
+
+Four arrow lanes (Left, Down, Up, Right)
+
+Arrows scroll vertically upward toward a timing line
+
+Neutral dark gray or black background
+
+High contrast
+
+Arrow Rendering System (Critical)
+
+Arrows must support 3 stimulus types:
+
+Left Eye Only
+
+Render in pure red (#FF0000)
+
+Right Eye Only
+
+Render in pure green (#00FF00)
+
+Binocular (Fusion Target)
+
+Overlapping red + green
+
+OR yellow if clinically appropriate toggle enabled
+
+Important:
+
+No anti-aliased color blending
+
+No gradients
+
+Flat vector shapes only
+
+Arrows must be easily replaceable with provided PNG/SVG assets.
+
+Gameplay Mechanics
+
+• Arrows spawn at bottom
+• Move upward at adjustable speed
+• Cross a fixed “timing bar” near top
+• Player steps / points / mirrors direction
+• No automatic scoring required (observational mode)
+
+Optional future feature:
+Keyboard input support for debugging only.
+
+Adjustable Settings Panel
+
+Must include:
+
+• BPM Slider (60–180)
+• Speed multiplier (0.5x – 2.0x)
+• Eye presentation mode:
+- Alternating L/R
+- Random
+- Fusion bursts
+- Suppressed-eye weighted mode
+• Session timer (1–10 minutes)
+• High contrast toggle
+• Background brightness toggle
+
+Pattern Generator Requirements
+
+Create a modular arrow pattern generator that can:
+
+• Alternate L-R-L-R eye stimulus
+• Randomize direction
+• Insert binocular checkpoints
+• Increase alternation speed over time
+
+Code must allow easy modification of stimulus frequency bias toward one eye.
+
+MODE 2 — Dance Pose Suppression Mode
+
+Use provided stick figure inspiration.
+
+Concept
+
+A stick figure appears center screen performing poses on beat.
+
+Each body part can be independently colored:
+
+• Left arm
+• Right arm
+• Left leg
+• Right leg
+• Torso
+• Head
+
+Each body part must support:
+
+Red (left eye)
+
+Green (right eye)
+
+Binocular (dual color)
+
+On each beat:
+• Pose changes
+• Suppression coloring changes
+• Player mirrors pose
+
+Clinical Purpose
+
+• Forces simultaneous binocular perception
+• Encourages fusion
+• Reinforces laterality
+• Trains gross motor + visual integration
+
+AUDIO SYSTEM
+
+Do NOT use copyrighted music.
+
+Instead implement:
+
+Option A (Preferred):
+• Procedural beat generator
+• Adjustable BPM
+• Simple percussion loop
+
+Optional:
+• Royalty-free rhythm tracks
+
+Must maintain accurate timing sync between audio and arrow spawn.
+
+USER INTERFACE FLOW
+
+Title Screen
+
+Mode Selection
+
+Settings Panel
+
+Start Session
+
+Pause / Resume
+
+End Session Screen (timer completion)
+
+PERFORMANCE REQUIREMENTS
+
+• 60 FPS smooth animation
+• No input lag
+• Accurate beat timing
+• Mobile-compatible (tablet friendly)
+
+FUTURE EXPANDABILITY
+
+Structure code to allow:
+
+• Data logging
+• Automatic scoring later
+• Webcam pose detection integration
+• Dance pad input
+• Eye dominance tracking mode
+
+FILE STRUCTURE
+
+index.html
+style.css
+game.js
+audio.js
+patterns.js
+render.js
+
+Code must be modular and well-commented.
+
+COLOR CALIBRATION MODE
+
+Include hidden dev mode that:
+
+• Displays red-only test
+• Displays green-only test
+• Displays fusion test
+• Allows brightness calibration
+
+VISUAL STYLE NOTES
+
+• Clean flat shapes
+• No cartoon textures
+• No gradients
+• No unnecessary UI clutter
+• Clinical but fun
+
+NAME DISPLAY
+
+Game title displayed as:
+
+Fusion Fever
+Anti-Suppression Rhythm Trainer
+
+IMPORTANT
+
+This is a therapeutic tool, not just entertainment.
+Stimulus presentation accuracy is more important than flashy design.
+
+OPTIONAL BONUS FEATURE
+
+Include a “Dance Free Mode” where:
+
+• Stick figure performs random dance
+• Player copies
+• Suppression colors change rhythmically

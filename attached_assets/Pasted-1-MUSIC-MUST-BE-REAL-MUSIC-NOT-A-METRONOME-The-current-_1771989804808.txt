@@ -1,0 +1,219 @@
+1. MUSIC MUST BE REAL MUSIC (NOT A METRONOME)
+
+The current sound is still just rhythmic percussion.
+
+We need actual songs with:
+
+• Melody
+• Chord progression
+• Bass line
+• Drums
+• Catchy hook
+
+Use either:
+
+Royalty-free loops layered together
+OR
+
+Procedurally generated multi-layer tracks (drums + bass + melody synth)
+
+Each song should feel distinct.
+
+Create 10 Original Song Tracks
+
+Each must have:
+• Different BPM
+• Different vibe
+• Loop cleanly
+• Be energetic and kid-friendly
+
+Song List (Use These Names)
+
+Fusion Funk (100 BPM)
+
+Stereo Spark (120 BPM)
+
+Beat the Blur (90 BPM)
+
+Binocular Bounce (110 BPM)
+
+Prism Pop (130 BPM)
+
+Eye Spy Groove (95 BPM)
+
+Red Green Remix (115 BPM)
+
+Depth Perception Party (125 BPM)
+
+Saccade Shuffle (105 BPM)
+
+Vision Vortex (140 BPM)
+
+Each track must have:
+
+Intro (4 beats)
+
+Loop section
+
+Clean timing sync with arrow spawn
+
+No simple click tracks.
+
+🎮 2. ARROWS AND POSES STILL NOT RENDERING
+
+This is critical.
+
+The game must:
+
+Use requestAnimationFrame
+
+Continuously update and render canvas
+
+Spawn arrows on beat events
+
+Draw timing box
+
+Draw lanes
+
+Draw arrows visibly moving upward
+
+There must be visible:
+
+• 4 vertical lanes
+• A horizontal timing box near the top
+• Arrows scrolling from bottom to timing box
+
+If arrows are not visible, fix rendering immediately.
+
+✨ 3. ADD TIMING BOX WITH GLOW
+
+Add a visible rectangular “STEP ZONE” near top of screen.
+
+When arrow enters timing window:
+
+• Box glows
+• Arrow glows
+• Quick pulse animation
+• Glow color matches arrow eye stimulus
+
+This glow must trigger even without scoring.
+
+🧍 4. POSE MODE MUST RENDER
+
+Pose mode must:
+
+• Display large stick figure center screen
+• Animate on beat
+• Change poses on beat
+• Color body parts red / green / binocular
+
+Add subtle bounce or energy so it feels alive.
+
+🎨 5. REDESIGN LANDING SCREEN (IMPORTANT)
+
+Current screen is boring.
+
+We need:
+
+• Bright, colorful background
+• Animated floating arrows
+• Fun but clean theme
+• Big playful title:
+
+FUSION FEVER
+Anti-Suppression Dance Game
+
+Buttons:
+
+[ DDR MODE ]
+[ POSE MODE ]
+[ SETTINGS ]
+
+Make it feel like a kids rhythm game, not a hospital tool.
+
+⚙️ 6. SIMPLIFY SETTINGS
+
+Remove clutter.
+
+Only include:
+
+• Mode (DDR / Pose)
+• Difficulty (Easy / Medium / Hard)
+• Song (Dropdown of 10 tracks)
+• BPM (Adjustable or locked per song)
+• Session Length (1–10 minutes)
+• Fullscreen toggle
+
+That’s it.
+
+No score tracking.
+No analytics.
+
+🔢 7. ADD COUNTDOWN
+
+Before each session:
+
+Big animated countdown:
+
+3
+2
+1
+GO
+
+Must be synced to music intro.
+
+🖥 8. FULLSCREEN SUPPORT
+
+Add:
+
+• Fullscreen button in settings
+• ESC key exits session early
+• “End Session” button always visible
+
+🎯 9. DIFFICULTY BEHAVIOR
+
+Easy:
+• One arrow per beat
+• Slower speed
+
+Medium:
+• Occasional double arrows
+
+Hard:
+• Frequent doubles
+• Faster scroll
+• Some syncopation
+
+👓 10. DISPLAY GLASSES INSTRUCTIONS CLEARLY
+
+At top or start screen display:
+
+Wear red/green glasses:
+🔴 Red lens over RIGHT eye
+🟢 Green lens over LEFT eye
+
+This must always be visible before session begins.
+
+🚨 11. PRIORITY ORDER
+
+Fix in this order:
+
+Rendering loop
+
+Arrow spawning
+
+Timing box
+
+Music system
+
+Landing screen redesign
+
+Pose mode
+
+This game should feel like:
+
+“Arcade rhythm game designed by a vision therapist.”
+
+NOT:
+
+“Canvas experiment with background beat.”

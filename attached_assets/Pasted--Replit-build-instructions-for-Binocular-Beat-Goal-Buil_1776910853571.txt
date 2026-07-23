@@ -1,0 +1,187 @@
+# Replit build instructions for Binocular Beat
+
+## Goal
+
+Build a binocular-vision rhythm game for pediatric antisuppression training. The game should be playable by children roughly ages 6–12, including some with laterality or coordination difficulty. The design should prioritize confidence, success, and clinician observation rather than score pressure.
+
+## Core therapy and gameplay rules
+
+* Use red/green anaglyph glasses.
+* Green lens over the **left eye** cancels the **blue arrows**.
+* Red lens over the **right eye** cancels the **orange arrows**.
+* The game should not rely on score, combo, or failure penalties.
+* Success is judged by the clinician observing the child: suppression behavior, head posture, laterality confusion, frustration, fixation, and ability to continue playing.
+* The visual timing should be forgiving.
+* The overall feel should be fun, gentle, and confidence-building.
+
+## Difficulty structure
+
+Use the same songs across all difficulty levels. Difficulty should come from **note density and pattern complexity**, not from assigning different songs to different levels.
+
+### Level 0: Starter / Warm-Up
+
+* One arrow every **2 beats**.
+* No simultaneous arrows.
+* No off-beat notes.
+* Very predictable patterns.
+* Slow and spacious.
+* Use this for first-time players or children who are struggling.
+
+### Level 1: Easy
+
+* One arrow every **beat**.
+* No simultaneous arrows.
+* No off-beat notes.
+* Keep spacing roomy and timing forgiving.
+
+### Level 2: Medium
+
+* Mostly one arrow every beat.
+* Occasional gentle between-beat notes.
+* Still no or almost no simultaneous arrows.
+* Should feel clearly harder, but not stressful.
+
+### Level 3: Hard
+
+* Mostly singles.
+* Occasional between-beat notes.
+* Rare two-arrow simultaneous patterns.
+* Still kid-friendly, not true arcade DDR difficulty.
+
+## Tempo approach
+
+Do not find separate songs for each level. Instead, use a shared library of songs that all work for all levels.
+
+Preferred BPM range for the initial test library:
+
+* **80–95 BPM** is the sweet spot.
+* This is fast enough to feel musical and fun, but slow enough to support pediatric binocular-vision play.
+
+## Song library approach
+
+Create a starter library of about 5–10 tracks across genres like:
+
+* pop
+* synthpop
+* electronic
+* funk / groove
+* smooth upbeat instrumental
+
+Then generate different charts for the same song:
+
+* Starter = every 2 beats
+* Easy = every beat
+* Medium = some in-between notes
+* Hard = more density + occasional doubles
+
+## Hit-bar feedback effect
+
+When an arrow reaches the receptor bar at the moment the child is supposed to step / press, add a strong visual cue.
+
+Implement this behavior:
+
+* When the note enters the hit window near the receptor bar, make the arrow **glow**.
+* Also make the receptor bar itself briefly brighten or pulse.
+* Suggested effects:
+
+  * outer glow or drop shadow
+  * slight scale-up of the arrow
+  * brief white or cyan flash on the receptor line
+  * short pulse duration, around 120–180 ms
+
+This should help the child understand **when** the action should happen without adding stressful judgement text.
+
+## Syncing arrows to music
+
+Use track BPM plus an optional offset value.
+
+For each track, store metadata like this:
+
+```js
+{
+  id: "urban-pop-95",
+  title: "Urban Pop Free Beats 95 BPM",
+  artist: "jungleroomaudio",
+  bpm: 95,
+  offsetMs: 0,
+  file: "/music/urban-pop-95-bpm.mp3"
+}
+```
+
+Then generate note times from BPM:
+
+* beat duration in seconds = `60 / bpm`
+* Starter: notes every 2 beats
+* Easy: notes every 1 beat
+* Medium: mostly 1 beat, occasional 0.5 beat placements
+* Hard: 1 beat plus some 0.5 beat notes and rare simultaneous notes
+
+Also allow a manual `offsetMs` for each track so the note chart can be nudged earlier or later if the song intro or beat alignment is slightly off.
+
+## Suggested first test tracks
+
+These are reasonable first tracks because their BPM is explicitly stated on the source page.
+
+### 1. Urban Pop Free Beats 95 BPM
+
+* Artist: jungleroomaudio
+* Site: Pixabay
+* BPM: 95
+* Style: pop / urban beat
+* Good for: Easy, Medium, Hard testing
+
+### 2. BeatKitchen - Starlight Journey (80 BPM)
+
+* Artist: ThisIsBeatKitchen
+* Site: Pixabay
+* BPM: 80
+* Style: synthwave / electronic
+* Good for: Starter and Easy testing
+
+### 3. Rooftop Bar (95 BPM)
+
+* Artist: Loopuniverse
+* Site: Pixabay
+* BPM: 95
+* Style: smooth jazz / lounge groove
+* Good for: Easy and Medium testing
+
+### 4. Walking Into The City
+
+* Artist: chillin_wolf
+* Site: Free Stock Music
+* BPM: 85
+* License: CC BY-SA 3.0
+* Good for: Starter, Easy, Medium
+
+### 5. Tranquilibrium
+
+* Artist: Pyrosion
+* Site: Free Stock Music
+* BPM: 85
+* Good for: Starter, Easy, Medium
+
+## Replit implementation notes
+
+* Keep songs in `public/music/`.
+* Create a track metadata array in the app.
+* Let the clinician choose a song and difficulty.
+* Use the song BPM to auto-build the chart.
+* Add a manual offset field per track for fine-tuning sync.
+* Remove score and combo displays.
+* Keep only gentle feedback such as:
+
+  * "Session started"
+  * "Nice timing"
+  * "Keep going"
+* Add a visible lens legend on screen.
+* Add a short clinician notes area.
+
+## Nice future upgrades
+
+* 30-second mode
+* full-song mode
+* larger arrows option
+* mirrored lane mode for laterality work
+* repeated-pattern warm-up mode
+* quick clinician pause/reset button
